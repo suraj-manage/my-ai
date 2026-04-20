@@ -1,0 +1,29 @@
+{
+  "name": "jarvis-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal local-first AI environment",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "desktop": "pnpm --filter desktop dev",
+    "desktop:build": "pnpm --filter desktop build",
+    "api": "pnpm --filter api dev",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
+    "dev": "concurrently \"pnpm infra:up\" \"pnpm api\" \"pnpm desktop\"",
+    "types:check": "pnpm --filter shared-types build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
