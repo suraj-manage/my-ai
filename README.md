@@ -1,2 +1,1 @@
-# my-ai
-app that will help u with daily and in non daliy task
+will be ur life best virtual helper and a friend
